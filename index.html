@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CG & Web Technologies Lab</title>
+    <title>Computer Science Labs</title>
 
     <style>
         * {
@@ -179,6 +179,10 @@
             background: linear-gradient(90deg, #ff006e, #8338ec);
         }
 
+        #networks .card:nth-child(1)::before {
+            background: linear-gradient(90deg, #00f5d4, #4361ee);
+        }
+
         footer {
             text-align: center;
             padding: 28px 15px;
@@ -232,8 +236,8 @@
 
 <body>
     <header id="home">
-        <h1>🎓 CG & Web Technologies Lab</h1>
-        <p>Computer Graphics and Web Technologies Programs</p>
+        <h1>🎓 Computer Science Labs</h1>
+        <p>Computer Graphics, Web Technologies, and Computer Networks</p>
         <p>Learn • Practice • Explore</p>
     </header>
 
@@ -241,6 +245,7 @@
         <a href="#home">🏠 Home</a>
         <a href="#cg">🎨 Computer Graphics</a>
         <a href="#wt">💻 Web Technologies</a>
+        <a href="#networks">🌐 Computer Networks</a>
     </nav>
 
     <main>
@@ -295,26 +300,61 @@
         <section class="section" id="wt">
             <h2>💻 Web Technologies Programs</h2>
             <p class="section-intro">
-                Practice HTML frames, tables, hyperlinks, and registration
-                forms with examples and source code.
+                Explore registration forms, JavaScript string methods, quizzes,
+                AJAX, PHP functions, and Java Servlets.
             </p>
 
             <div class="cards">
                 <div class="card">
-                    <h3>🌐 HTML Programs</h3>
+                    <h3>🌐 Web Technology Experiments</h3>
                     <p>
-                        Explore frames, simple and complex tables,
-                        hyperlinks, and registration forms in one place.
+                        Study six Web Technologies lab programs with explanations,
+                        test data, sample output, and copyable source code.
                     </p>
                     <a href="wt/html-programs.html">View Programs →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Computer Networks Section -->
+        <section class="section" id="networks">
+            <h2>🌐 Computer Networks Lab</h2>
+            <p class="section-intro">
+                Learn framing, error detection, and public-key encryption
+                through interactive demonstrations of four core lab programs.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Bit Stuffing</h3>
+                    <p>Insert a zero after every run of five consecutive one bits to frame data.</p>
+                    <a href="net/computer-network-programs.html#bit-stuffing">View Program →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Character Stuffing</h3>
+                    <p>Frame text with control characters and escape control characters inside the payload.</p>
+                    <a href="net/computer-network-programs.html#character-stuffing">View Program →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Cyclic Redundancy Check</h3>
+                    <p>Generate CRC bits using modulo-2 division and verify the resulting codeword.</p>
+                    <a href="net/computer-network-programs.html#crc">View Program →</a>
+                </div>
+
+                <div class="card">
+                    <h3>RSA Algorithm</h3>
+                    <p>Explore key generation, encryption, and decryption with small educational primes.</p>
+                    <a href="net/computer-network-programs.html#rsa">View Program →</a>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p><strong>CG & Web Technologies Lab</strong></p>
-        <p>Computer Graphics • HTML • CSS • JavaScript</p>
+        <p><strong>Computer Science Labs</strong></p>
+        <p>Computer Graphics • Web Technologies • Computer Networks</p>
         <p>Designed for practical learning and experimentation.</p>
     </footer>
 </body>
