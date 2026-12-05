@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Networks Lab Programs</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #10002b, #3c096c, #4361ee, #00b4d8);
+            background-attachment: fixed;
+        }
+
+        header {
+            text-align: center;
+            padding: 48px 20px;
+            background: linear-gradient(120deg, #7209b7, #f72585, #4361ee);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        header p {
+            line-height: 1.7;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 13px;
+            background: rgba(16, 0, 43, 0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: linear-gradient(90deg, #f72585, #7209b7);
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 28px 18px;
+        }
+
+        .program {
+            margin-bottom: 25px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #ffd166;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            color: #65eaff;
+            margin: 18px 0 8px;
+        }
+
+        p, li {
+            line-height: 1.75;
+        }
+
+        ol {
+            padding-left: 24px;
+            margin-top: 12px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ffffff66;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 17px;
+            margin: 5px 6px 5px 0;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ffd166, #fca311);
+            color: #10002b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #00f5d4, #80ffdb);
+        }
+
+        .output {
+            min-height: 48px;
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 9px;
+            background: #10002b;
+            color: #d6e4ff;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            margin-top: 12px;
+            color: #f1f1ff;
+            font-size: 14px;
+        }
+
+        .lab-record {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        pre {
+            padding: 16px;
+            margin: 10px 0;
+            border: 1px solid #ffffff33;
+            border-radius: 10px;
+            background: #10002b;
+            color: #d6e4ff;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.55;
+            font-size: 13px;
+        }
+
+        .test-data {
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 9px;
+            background: #10002b;
+            color: #d6e4ff;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 24px 15px;
+            text-align: center;
+            background: rgba(16, 0, 43, 0.9);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            nav { gap: 3px; }
+            nav a { padding: 9px 10px; font-size: 13px; }
+            main { padding: 18px 12px; }
+            .program { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <h1>🌐 Computer Networks Lab</h1>
+        <p>Framing • Error Detection • Public-Key Cryptography</p>
+        <p>Learn • Practice • Explore</p>
+    </header>
+
+    <nav aria-label="Computer Networks programs">
+        <a href="../index.html">🏠 Home</a>
+        <a href="#bit-stuffing">Bit Stuffing</a>
+        <a href="#character-stuffing">Character Stuffing</a>
+        <a href="#crc">CRC</a>
+        <a href="#rsa">RSA</a>
+    </nav>
+
+    <main>
+        <section class="program" id="bit-stuffing">
+            <h2>Program 1: Bit Stuffing</h2>
+            <div class="lab-record">
+                <h3>Program Statement</h3>
+                <p>Write a Java program to perform bit stuffing by inserting a 0 after every sequence of five consecutive 1s in a binary data stream.</p>
+                <h3>Description</h3>
+                <p>Bit stuffing is a framing technique used by data-link protocols. The receiver can distinguish frame boundaries because a flag sequence cannot occur unmodified in the transmitted payload: after five consecutive 1 bits, the sender inserts a 0. The receiver removes that inserted bit.</p>
+            </div>
+            <p>Bit stuffing prevents the data from accidentally containing the frame flag pattern. A zero is inserted after every five consecutive one bits.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Read a string containing only 0 and 1.</li>
+                <li>Copy each bit to the output and count consecutive ones.</li>
+                <li>After the fifth consecutive one, insert a zero and reset the count.</li>
+            </ol>
+            <div class="lab-record">
+                <h3>Source Code (Java)</h3>
+                <pre id="bitStuffCode"><code>import java.util.Scanner;
+
+public class BitStuff {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter the binary message: ");
+        String data = input.nextLine().trim();
+
+        if (!data.matches("[01]+")) {
+            System.out.println("Enter only binary values.");
+            return;
+        }
+
+        StringBuilder stuffed = new StringBuilder();
+        int consecutiveOnes = 0;
+        for (char bit : data.toCharArray()) {
+            stuffed.append(bit);
+            consecutiveOnes = bit == '1' ? consecutiveOnes + 1 : 0;
+            if (consecutiveOnes == 5) {
+                stuffed.append('0');
+                consecutiveOnes = 0;
+            }
+        }
+
+        System.out.println("The stuffed string is: " + stuffed);
+    }
+}</code></pre>
+                <button type="button" onclick="copyCode('bitStuffCode', this)">Copy Java Code</button>
+                <h3>Test Data</h3>
+                <div class="test-data"><strong>Input:</strong> 01111110111110</div>
+                <h3>Expected Output</h3>
+                <pre><code>Enter binary data: 01111110111110
+Stuffed data: 0111110101111100</code></pre>
+            </div>
+            <div class="controls">
+                <div>
+                    <label for="bit-input">Binary data</label>
+                    <input id="bit-input" value="01111110111110" inputmode="numeric">
+                </div>
+            </div>
+            <button type="button" onclick="stuffBits()">Stuff Bits</button>
+            <p id="bit-output" class="output" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="program" id="character-stuffing">
+            <h2>Program 2: Character Stuffing</h2>
+            <div class="lab-record">
+                <h3>Program Statement</h3>
+                <p>Write a Java program to frame a character stream using DLE STX and DLE ETX markers, doubling each DLE marker found in the payload.</p>
+                <h3>Description</h3>
+                <p>Character stuffing is a byte-oriented framing method. A frame begins with DLE STX and ends with DLE ETX. Any DLE marker appearing as data is duplicated so it cannot be confused with a framing marker. In the console example, the printable token <code>DLE</code> represents that control marker; in the interactive demo, enter <code>&lt;DLE&gt;</code>.</p>
+            </div>
+            <p>This demonstration uses DLE STX and DLE ETX as frame delimiters. Any DLE control character in the payload is doubled so it cannot be mistaken for a delimiter.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Start the frame with DLE STX.</li>
+                <li>Replace each DLE in the payload with DLE DLE.</li>
+                <li>End the frame with DLE ETX.</li>
+            </ol>
+            <div class="lab-record">
+                <h3>Source Code (Java)</h3>
+                <pre id="characterStuffCode"><code>import java.util.Scanner;
+
+public class CharacterStuff {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter the input: ");
+        String data = input.nextLine();
+
+        StringBuilder frame = new StringBuilder("DLESTX ");
+        for (int i = 0; i &lt; data.length();) {
+            if (data.regionMatches(true, i, "DLE", 0, 3)) {
+                frame.append("DLE");
+                frame.append(data, i, i + 3);
+                i += 3;
+            } else {
+                frame.append(data.charAt(i));
+                i++;
+            }
+        }
+        frame.append(" DLEETX");
+        System.out.println("Output is: " + frame);
+    }
+}</code></pre>
+                <button type="button" onclick="copyCode('characterStuffCode', this)">Copy Java Code</button>
+                <h3>Test Data</h3>
+                <div class="test-data"><strong>Input:</strong> HELLO DLE WORLD</div>
+                <h3>Expected Output</h3>
+                <pre><code>Enter the input: HELLO DLE WORLD
+Output is: DLESTX HELLO DLEDLE WORLD DLEETX</code></pre>
+            </div>
+            <div class="controls">
+                <div>
+                    <label for="char-input">Payload text (use the token &lt;DLE&gt; to include a DLE control character)</label>
+                    <textarea id="char-input">HELLO &lt;DLE&gt; WORLD</textarea>
+                </div>
+            </div>
+            <button type="button" onclick="stuffCharacters()">Stuff Characters</button>
+            <p id="char-output" class="output" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="program" id="crc">
+            <h2>Program 3: Cyclic Redundancy Check</h2>
+            <div class="lab-record">
+                <h3>Program Statement</h3>
+                <p>Write a Java program to calculate the CRC remainder for a binary dataword using a generator polynomial, append the remainder, and verify the resulting codeword.</p>
+                <h3>Description</h3>
+                <p>CRC treats bit strings as polynomials over modulo-2 arithmetic. The sender appends zero bits to the data, divides by the generator using XOR (subtraction without carries), and appends the remainder. The receiver repeats the division; a zero remainder means no error was detected.</p>
+            </div>
+            <p>CRC appends the modulo-2 division remainder to the data. The receiver divides the transmitted codeword by the same generator; a zero remainder indicates no error detected.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Append generator-length minus one zeros to the data.</li>
+                <li>Perform modulo-2 long division using XOR.</li>
+                <li>Append the remainder to the original data bits.</li>
+                <li>Divide the codeword by the generator to verify the remainder is zero.</li>
+            </ol>
+            <div class="lab-record">
+                <h3>Source Code (Java)</h3>
+                <pre id="crcCode"><code>import java.util.Scanner;
+
+public class CRC {
+    private static String divide(String bits, String generator) {
+        char[] remainder = bits.toCharArray();
+        for (int i = 0; i &lt;= remainder.length - generator.length(); i++) {
+            if (remainder[i] == '1') {
+                for (int j = 0; j &lt; generator.length(); j++) {
+                    remainder[i + j] =
+                        remainder[i + j] == generator.charAt(j) ? '0' : '1';
+                }
+            }
+        }
+        return new String(remainder, remainder.length - generator.length() + 1,
+                          generator.length() - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter data bits: ");
+        String data = input.nextLine().trim();
+        System.out.print("Enter generator bits: ");
+        String generator = input.nextLine().trim();
+
+        if (!data.matches("[01]+") || !generator.matches("1[01]+1")) {
+            System.out.println("Enter binary data and a generator that starts and ends with 1.");
+            return;
+        }
+
+        StringBuilder zeros = new StringBuilder();
+        for (int i = 1; i &lt; generator.length(); i++) {
+            zeros.append('0');
+        }
+        String crc = divide(data + zeros, generator);
+        String codeword = data + crc;
+        String check = divide(codeword, generator);
+
+        System.out.println("CRC remainder: " + crc);
+        System.out.println("Transmitted codeword: " + codeword);
+        System.out.println("Verification remainder: " + check);
+    }
+}</code></pre>
+                <button type="button" onclick="copyCode('crcCode', this)">Copy Java Code</button>
+                <h3>Test Data</h3>
+                <div class="test-data"><strong>Data bits:</strong> 1101011011<br><strong>Generator bits:</strong> 10011</div>
+                <h3>Expected Output</h3>
+                <pre><code>CRC remainder: 1110
+Transmitted codeword: 11010110111110
+Verification remainder: 0000</code></pre>
+            </div>
+            <div class="controls">
+                <div>
+                    <label for="crc-data">Data bits</label>
+                    <input id="crc-data" value="1101011011" inputmode="numeric">
+                </div>
+                <div>
+                    <label for="crc-generator">Generator bits</label>
+                    <input id="crc-generator" value="10011" inputmode="numeric">
+                </div>
+            </div>
+            <button type="button" onclick="calculateCrc()">Calculate CRC</button>
+            <p id="crc-output" class="output" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="program" id="rsa">
+            <h2>Program 4: RSA Algorithm</h2>
+            <div class="lab-record">
+                <h3>Program Statement</h3>
+                <p>Write a Java program to generate a small RSA public/private key pair, encrypt a numeric message with the public key, and decrypt the ciphertext with the private key.</p>
+                <h3>Description</h3>
+                <p>RSA is a public-key cryptosystem based on modular arithmetic. The program chooses distinct primes p and q, computes n = p × q and φ(n) = (p − 1)(q − 1), then finds exponents e and d that are modular inverses. This small-number example is for learning only; it is not secure for real encryption.</p>
+            </div>
+            <p>RSA demonstrates public-key encryption: choose primes p and q, compute n and φ(n), select public exponent e, and calculate the private exponent d. Encrypt with c = m<sup>e</sup> mod n and decrypt with m = c<sup>d</sup> mod n.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Choose two distinct prime numbers p and q and calculate n = p × q.</li>
+                <li>Calculate φ(n) = (p − 1)(q − 1) and choose e coprime to φ(n).</li>
+                <li>Find d such that (d × e) mod φ(n) = 1.</li>
+                <li>Encrypt the numeric message with e and decrypt it with d.</li>
+            </ol>
+            <div class="lab-record">
+                <h3>Source Code (Java)</h3>
+                <pre id="rsaCode"><code>import java.math.BigInteger;
+import java.util.Scanner;
+
+public class RSAAlgorithm {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter two distinct prime numbers p and q: ");
+        BigInteger p = input.nextBigInteger();
+        BigInteger q = input.nextBigInteger();
+
+        if (p.equals(q) || !p.isProbablePrime(20) || !q.isProbablePrime(20)) {
+            System.out.println("p and q must be distinct prime numbers.");
+            return;
+        }
+
+        BigInteger n = p.multiply(q);
+        BigInteger phi = p.subtract(BigInteger.ONE).multiply(q.subtract(BigInteger.ONE));
+        BigInteger e = BigInteger.valueOf(3);
+        while (e.compareTo(phi) &lt; 0 &amp;&amp; !e.gcd(phi).equals(BigInteger.ONE)) {
+            e = e.add(BigInteger.valueOf(2));
+        }
+        if (e.compareTo(phi) &gt;= 0) {
+            System.out.println("Could not choose a public exponent.");
+            return;
+        }
+        BigInteger d = e.modInverse(phi);
+
+        System.out.print("Enter a numeric message less than " + n + ": ");
+        BigInteger message = input.nextBigInteger();
+        if (message.signum() &lt; 0 || message.compareTo(n) &gt;= 0) {
+            System.out.println("Message must be between 0 and n - 1.");
+            return;
+        }
+
+        BigInteger encrypted = message.modPow(e, n);
+        BigInteger decrypted = encrypted.modPow(d, n);
+        System.out.println("n = " + n + ", phi(n) = " + phi);
+        System.out.println("Public key: (" + e + ", " + n + ")");
+        System.out.println("Private exponent d: " + d);
+        System.out.println("Ciphertext: " + encrypted);
+        System.out.println("Decrypted message: " + decrypted);
+    }
+}</code></pre>
+                <button type="button" onclick="copyCode('rsaCode', this)">Copy Java Code</button>
+                <h3>Test Data</h3>
+                <div class="test-data"><strong>p:</strong> 61<br><strong>q:</strong> 53<br><strong>Message:</strong> 65</div>
+                <h3>Expected Output</h3>
+                <pre><code>n = 3233, phi(n) = 3120
+Public key: (7, 3233)
+Private exponent d: 1783
+Ciphertext: 1317
+Decrypted message: 65</code></pre>
+            </div>
+            <div class="controls">
+                <div>
+                    <label for="rsa-p">Prime p (2–997)</label>
+                    <input id="rsa-p" type="number" min="2" max="997" value="61">
+                </div>
+                <div>
+                    <label for="rsa-q">Prime q (2–997)</label>
+                    <input id="rsa-q" type="number" min="2" max="997" value="53">
+                </div>
+                <div>
+                    <label for="rsa-message">Numeric message (less than n)</label>
+                    <input id="rsa-message" type="number" min="0" value="65">
+                </div>
+            </div>
+            <button type="button" onclick="runRsa()">Run RSA</button>
+            <p id="rsa-output" class="output" role="status" aria-live="polite"></p>
+            <p class="note">Educational demonstration only. Small example keys are not secure and must not be used to protect real data.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="../index.html" style="color: #ffd166;">Back to Computer Science Labs</a></p>
+    </footer>
+
+    <script>
+        async function copyCode(id, button) {
+            const code = document.getElementById(id).textContent;
+            const originalText = button.textContent;
+            try {
+                await navigator.clipboard.writeText(code);
+                button.textContent = "Copied!";
+            } catch (error) {
+                const textarea = document.createElement("textarea");
+                textarea.value = code;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand("copy");
+                textarea.remove();
+                button.textContent = copied ? "Copied!" : "Select and copy the code";
+            }
+            window.setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+        }
+
+        function showResult(id, message) {
+            document.getElementById(id).textContent = message;
+        }
+
+        function stuffBits() {
+            const bits = document.getElementById("bit-input").value.trim();
+            if (!/^[01]+$/.test(bits)) {
+                showResult("bit-output", "Enter a non-empty binary string containing only 0 and 1.");
+                return;
+            }
+
+            let stuffed = "";
+            let consecutiveOnes = 0;
+            for (const bit of bits) {
+                stuffed += bit;
+                consecutiveOnes = bit === "1" ? consecutiveOnes + 1 : 0;
+                if (consecutiveOnes === 5) {
+                    stuffed += "0";
+                    consecutiveOnes = 0;
+                }
+            }
+            showResult("bit-output", `Stuffed data: ${stuffed}`);
+        }
+
+        function stuffCharacters() {
+            const dle = String.fromCharCode(16);
+            const stx = String.fromCharCode(2);
+            const etx = String.fromCharCode(3);
+            const payload = document.getElementById("char-input").value.replace(/<DLE>/gi, dle);
+            const frame = dle + stx + payload.replaceAll(dle, dle + dle) + dle + etx;
+            const readable = [...frame].map(character => {
+                if (character.charCodeAt(0) === 16) return "<DLE>";
+                if (character.charCodeAt(0) === 2) return "<STX>";
+                if (character.charCodeAt(0) === 3) return "<ETX>";
+                return character;
+            }).join("");
+            showResult("char-output", `Framed data: ${readable}`);
+        }
+
+        function moduloTwoRemainder(dividend, divisor) {
+            const working = dividend.split("").map(Number);
+            const width = divisor.length;
+            for (let start = 0; start <= working.length - width; start++) {
+                if (working[start] === 1) {
+                    for (let offset = 0; offset < width; offset++) {
+                        working[start + offset] ^= Number(divisor[offset]);
+                    }
+                }
+            }
+            return working.slice(-(width - 1)).join("");
+        }
+
+        function calculateCrc() {
+            const data = document.getElementById("crc-data").value.trim();
+            const generator = document.getElementById("crc-generator").value.trim();
+            if (!/^[01]+$/.test(data) || !/^1[01]+1$/.test(generator)) {
+                showResult("crc-output", "Enter binary data and a generator with at least two bits that starts and ends with 1.");
+                return;
+            }
+
+            const remainder = moduloTwoRemainder(data + "0".repeat(generator.length - 1), generator);
+            const codeword = data + remainder;
+            const checkRemainder = moduloTwoRemainder(codeword, generator);
+            showResult("crc-output", `CRC remainder: ${remainder} | Transmitted codeword: ${codeword} | Verification remainder: ${checkRemainder}`);
+        }
+
+        function isPrime(value) {
+            if (value < 2n) return false;
+            for (let divisor = 2n; divisor * divisor <= value; divisor++) {
+                if (value % divisor === 0n) return false;
+            }
+            return true;
+        }
+
+        function gcd(a, b) {
+            while (b !== 0n) {
+                [a, b] = [b, a % b];
+            }
+            return a;
+        }
+
+        function modularInverse(value, modulus) {
+            let [oldR, r] = [value, modulus];
+            let [oldT, t] = [1n, 0n];
+            while (r !== 0n) {
+                const quotient = oldR / r;
+                [oldR, r] = [r, oldR - quotient * r];
+                [oldT, t] = [t, oldT - quotient * t];
+            }
+            return (oldT % modulus + modulus) % modulus;
+        }
+
+        function modularPower(base, exponent, modulus) {
+            let result = 1n;
+            base %= modulus;
+            while (exponent > 0n) {
+                if (exponent % 2n === 1n) result = (result * base) % modulus;
+                base = (base * base) % modulus;
+                exponent /= 2n;
+            }
+            return result;
+        }
+
+        function runRsa() {
+            const pNumber = Number(document.getElementById("rsa-p").value);
+            const qNumber = Number(document.getElementById("rsa-q").value);
+            const messageNumber = Number(document.getElementById("rsa-message").value);
+            if (!Number.isInteger(pNumber) || !Number.isInteger(qNumber) ||
+                pNumber < 2 || qNumber < 2 || pNumber > 997 || qNumber > 997 ||
+                !Number.isInteger(messageNumber) || messageNumber < 0) {
+                showResult("rsa-output", "Enter integer primes from 2 to 997 and a non-negative integer message.");
+                return;
+            }
+
+            const p = BigInt(pNumber);
+            const q = BigInt(qNumber);
+            if (p === q || !isPrime(p) || !isPrime(q)) {
+                showResult("rsa-output", "p and q must be distinct prime numbers.");
+                return;
+            }
+
+            const n = p * q;
+            const phi = (p - 1n) * (q - 1n);
+            const message = BigInt(messageNumber);
+            if (message >= n) {
+                showResult("rsa-output", `The message must be less than n (${n}).`);
+                return;
+            }
+
+            let e = 3n;
+            while (e < phi && gcd(e, phi) !== 1n) e += 2n;
+            if (e >= phi) {
+                showResult("rsa-output", "Could not choose a public exponent for these primes.");
+                return;
+            }
+
+            const d = modularInverse(e, phi);
+            const encrypted = modularPower(message, e, n);
+            const decrypted = modularPower(encrypted, d, n);
+            showResult("rsa-output", `n = ${n}, φ(n) = ${phi}, public key = (${e}, ${n}), private exponent d = ${d} | Ciphertext: ${encrypted} | Decrypted message: ${decrypted}`);
+        }
+
+        stuffBits();
+        stuffCharacters();
+        calculateCrc();
+        runRsa();
+    </script>
+</body>
+</html>

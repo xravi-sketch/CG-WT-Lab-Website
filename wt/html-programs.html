@@ -1,11 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Technologies Lab Programs</title>
-
     <style>
         * {
             box-sizing: border-box;
@@ -15,41 +13,42 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 80px;
+            scroll-padding-top: 85px;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, Helvetica, sans-serif;
             color: #fff;
-            line-height: 1.6;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            line-height: 1.65;
         }
 
         header {
+            padding: 38px 18px;
             text-align: center;
-            padding: 35px 15px;
             background: linear-gradient(135deg, #6a11cb, #2575fc);
         }
 
         header h1 {
-            font-size: 30px;
             margin-bottom: 8px;
+            font-size: clamp(26px, 5vw, 36px);
         }
 
         nav {
             position: sticky;
             top: 0;
             z-index: 10;
-            background: #101827;
-            padding: 12px;
+            padding: 10px;
             text-align: center;
+            background: #101827;
         }
 
         nav a {
             display: inline-block;
-            color: white;
+            margin: 5px 8px;
+            color: #fff;
             text-decoration: none;
-            margin: 5px 9px;
             font-weight: bold;
         }
 
@@ -59,43 +58,47 @@
 
         main {
             max-width: 1100px;
-            margin: 30px auto;
+            margin: 28px auto;
             padding: 0 18px;
         }
 
         .program {
-            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 26px;
+            padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 28px;
+            background: rgba(255, 255, 255, 0.08);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
         }
 
-        .program h2 {
-            color: #65eaff;
+        h2 {
             margin-bottom: 12px;
+            color: #65eaff;
         }
 
-        .program h3 {
+        h3 {
+            margin: 19px 0 8px;
             color: #ffd166;
-            margin: 20px 0 8px;
         }
 
-        .program p {
-            margin: 8px 0 12px;
+        p, li {
+            line-height: 1.75;
         }
 
-        pre {
-            background: #0b1020;
-            color: #d6e4ff;
+        ol, ul {
+            padding-left: 24px;
+        }
+
+        pre, .sample {
+            margin: 10px 0;
+            padding: 16px;
+            overflow-x: auto;
             border: 1px solid #34415e;
             border-radius: 10px;
-            padding: 18px;
-            overflow-x: auto;
-            white-space: pre;
-            margin: 10px 0;
-            font-size: 14px;
+            background: #0b1020;
+            color: #d6e4ff;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
 
         code {
@@ -103,518 +106,593 @@
         }
 
         button {
+            margin: 4px 0 12px;
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 7px;
             background: linear-gradient(135deg, #00c6ff, #0072ff);
             color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 7px;
-            cursor: pointer;
             font-weight: bold;
-            margin: 4px 0 12px;
+            cursor: pointer;
         }
 
         button:hover {
-            opacity: 0.85;
+            opacity: 0.86;
         }
 
-        .output {
-            background: #fff;
-            color: #222;
-            border-radius: 10px;
-            padding: 18px;
-            margin-top: 12px;
-            overflow-x: auto;
+        .copy-status {
+            min-height: 24px;
+            color: #ffd166;
         }
 
-        .frames-output {
-            display: flex;
-            min-height: 170px;
-            overflow: hidden;
-            border: 2px solid #ddd;
-        }
-
-        .frame-a {
-            width: 25%;
-            background: skyblue;
-            color: #111;
-            padding: 10px;
-        }
-
-        .frame-b {
-            flex: 1;
-            background: red;
-            color: #111;
-            padding: 10px;
-        }
-
-        .frame-c {
-            width: 25%;
-            background: green;
-            color: white;
-            padding: 10px;
-        }
-
-        .output table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #222;
-        }
-
-        .output th,
-        .output td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .simple-table th {
-            background: #c6f6d5;
-        }
-
-        .complex-table th {
-            background: #ffe29a;
-        }
-
-        .link-demo a {
-            display: inline-block;
-            margin: 5px 12px 5px 0;
-            color: #005bea;
-        }
-
-        .form-demo {
-            max-width: 500px;
-        }
-
-        .form-demo label {
-            display: block;
-            margin-top: 12px;
-        }
-
-        .form-demo input:not([type="radio"]):not([type="checkbox"]),
-        .form-demo select,
-        .form-demo textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #bbb;
-            border-radius: 5px;
-        }
-
-        .form-demo input[type="radio"],
-        .form-demo input[type="checkbox"] {
-            width: auto;
-            margin: 8px 4px 8px 0;
+        .note {
+            color: #ffe29a;
         }
 
         footer {
+            padding: 23px;
             text-align: center;
-            padding: 24px;
             background: #101827;
             color: #ccd6e8;
         }
 
+        footer a {
+            color: #ffd166;
+        }
+
         @media (max-width: 600px) {
-            header h1 {
-                font-size: 23px;
+            nav a {
+                margin: 4px;
+                font-size: 13px;
             }
 
             .program {
-                padding: 15px;
+                padding: 19px 15px;
             }
 
             pre {
                 font-size: 12px;
             }
-
-            nav a {
-                margin: 5px;
-            }
         }
     </style>
 </head>
-
 <body>
+    <header id="top">
+        <h1>Web Technologies Lab Programs</h1>
+        <p>Registration Forms • JavaScript • AJAX • PHP • Servlets</p>
+        <p>Source code, test data, sample output, and copy buttons</p>
+    </header>
 
-<header>
-    <h1>Web Technologies Lab Programs</h1>
-    <p>HTML and XHTML Experiments | Source Code | Copy Code | Sample Output</p>
-</header>
+    <nav aria-label="Web Technologies programs">
+        <a href="../index.html">🏠 Home</a>
+        <a href="#program-4">Program 4</a>
+        <a href="#program-6">Program 6</a>
+        <a href="#program-8">Program 8</a>
+        <a href="#program-10">Program 10</a>
+        <a href="#program-11">Program 11</a>
+        <a href="#program-13">Program 13</a>
+    </nav>
 
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="#frames">Frames</a>
-    <a href="#simple-table">Simple Table</a>
-    <a href="#complex-table">Complex Table</a>
-    <a href="#links">Hyperlinks</a>
-    <a href="#registration">Registration</a>
-    <a href="#xhtml-links">XHTML Linking</a>
-    <a href="#xhtml-registration">XHTML Form</a>
-</nav>
-
-<main>
-
-    <!-- PROGRAM 1: FRAMES -->
-    <section class="program" id="frames">
-        <h2>Program 1: Frames</h2>
-        <p>Creating three frames with different background colors.</p>
-
-        <h3>1. frame_a.html</h3>
-        <pre id="frameACode"><code>&lt;!DOCTYPE html&gt;
+    <main>
+        <section class="program" id="program-4">
+            <h2>Program 4: Application Form Using HTML</h2>
+            <h3>Program Statement</h3>
+            <p>Develop an application form using HTML input types, selection controls, and submit, reset, and button controls.</p>
+            <h3>Description</h3>
+            <p>The application form demonstrates personal, education, and application details. It uses text, password, email, telephone, number, date, radio, select, checkbox, textarea, URL, search, time, date-time, month, week, range, color, file, and hidden inputs. The confirmation checkbox is required. The Save button displays a demo alert; the form does not store or transmit application data.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Create a page with a centered, styled application-form container.</li>
+                <li>Group personal, education, and application fields under headings.</li>
+                <li>Add the required confirmation checkbox and submit, reset, and save controls.</li>
+            </ol>
+            <h3>Source Code</h3>
+            <pre><code id="registrationCode">&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
-    &lt;title&gt;a_html page&lt;/title&gt;
+    &lt;title&gt;Application Form&lt;/title&gt;
 &lt;/head&gt;
-&lt;body bgcolor="skyblue"&gt;
-    &lt;p&gt;Am a.html page&lt;/p&gt;
+&lt;body style="font-family:Arial;background:#f2f2f2;padding:20px"&gt;
+&lt;div style="width:700px;margin:auto;background:white;padding:25px;border-radius:10px"&gt;
+&lt;h1 style="text-align:center;background:#1e3a8a;color:white;padding:15px"&gt;
+    APPLICATION FORM
+&lt;/h1&gt;
+&lt;form&gt;
+&lt;h3 style="color:#1e3a8a"&gt;Personal Details&lt;/h3&gt;
+&lt;label&gt;Full Name:&lt;/label&gt;
+&lt;input type="text" placeholder="Enter name" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Password:&lt;/label&gt;
+&lt;input type="password" placeholder="Password" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Email:&lt;/label&gt;
+&lt;input type="email" placeholder="Email ID" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Phone:&lt;/label&gt;
+&lt;input type="tel" placeholder="Phone number" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Age:&lt;/label&gt;
+&lt;input type="number" placeholder="Age" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Date of Birth:&lt;/label&gt;
+&lt;input type="date" style="padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Gender:&lt;/label&gt;
+&lt;input type="radio" name="g"&gt; Male
+&lt;input type="radio" name="g"&gt; Female
+&lt;input type="radio" name="g"&gt; Other
+&lt;br&gt;&lt;br&gt;
+&lt;h3 style="color:#1e3a8a"&gt;Education Details&lt;/h3&gt;
+&lt;label&gt;Qualification:&lt;/label&gt;
+&lt;select style="padding:8px;width:98%"&gt;
+&lt;option&gt;Select Qualification&lt;/option&gt;
+&lt;option&gt;Degree&lt;/option&gt;
+&lt;option&gt;MCA&lt;/option&gt;
+&lt;option&gt;MBA&lt;/option&gt;
+&lt;option&gt;M.Tech&lt;/option&gt;
+&lt;/select&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Skills:&lt;/label&gt;
+&lt;input type="checkbox"&gt; Java
+&lt;input type="checkbox"&gt; HTML
+&lt;input type="checkbox"&gt; CSS
+&lt;input type="checkbox"&gt; Python
+&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Address:&lt;/label&gt;&lt;br&gt;
+&lt;textarea rows="3" style="width:95%;padding:8px" placeholder="Enter address"&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Website:&lt;/label&gt;
+&lt;input type="url" placeholder="Website URL" style="width:95%;padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;h3 style="color:#1e3a8a"&gt;Application Details&lt;/h3&gt;
+&lt;label&gt;Search Course:&lt;/label&gt;
+&lt;input type="search" placeholder="Search" style="padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Interview Time:&lt;/label&gt;
+&lt;input type="time" style="padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Interview Date &amp; Time:&lt;/label&gt;
+&lt;input type="datetime-local" style="padding:8px"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Joining Month:&lt;/label&gt;
+&lt;input type="month"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Application Week:&lt;/label&gt;
+&lt;input type="week"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Confidence:&lt;/label&gt;
+&lt;input type="range" min="0" max="100"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Choose Color:&lt;/label&gt;
+&lt;input type="color"&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Upload Resume:&lt;/label&gt;
+&lt;input type="file"&gt;&lt;br&gt;&lt;br&gt;
+&lt;input type="hidden" name="type" value="application"&gt;
+&lt;input type="checkbox" required&gt;
+I confirm that the information is correct.
+&lt;br&gt;&lt;br&gt;
+&lt;div style="text-align:center"&gt;
+&lt;input type="submit" value="SUBMIT" style="background:#1e3a8a;color:white;padding:10px 25px;border:0"&gt;
+&lt;input type="reset" value="RESET" style="background:#dc2626;color:white;padding:10px 25px;border:0"&gt;
+&lt;input type="button" value="SAVE" onclick="alert('Saved!')" style="background:#16a34a;color:white;padding:10px 25px;border:0"&gt;
+&lt;/div&gt;
+&lt;/form&gt;
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-        <button onclick="copyCode('frameACode', this)">Copy Code</button>
+            <button type="button" onclick="copyCode('registrationCode', this)">Copy Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <h3>Test Data</h3>
+            <div class="sample">Full Name: Ravi Kumar
+Password: (entered by user)
+Email: ravi@example.com
+Phone: 9876543210
+Age: 22
+Date of Birth: 2004-01-15
+Gender: Male
+Qualification: MCA
+Skills: Java, HTML, CSS
+Address: 10 College Road
+Website: https://example.com
+Search Course: Computer Applications
+Interview Time: 10:30
+Interview Date &amp; Time: 2026-12-10 10:30
+Joining Month: 2027-01
+Application Week: 2027-W02
+Confidence: 75
+Choose Color: #1e3a8a
+Upload Resume: resume.pdf
+Confirmation: checked</div>
+            <h3>Sample Output</h3>
+            <div class="sample">A blue "APPLICATION FORM" title and the Personal Details, Education Details, and Application Details sections are displayed. The form provides SUBMIT and RESET controls; SAVE displays the alert "Saved!".</div>
+        </section>
 
-        <h3>2. frame_b.html</h3>
-        <pre id="frameBCode"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
+        <section class="program" id="program-6">
+            <h2>Program 6: JavaScript String Processing and Searching</h2>
+            <h3>Program Statement</h3>
+            <p>Write a JavaScript program to demonstrate string processing and searching methods.</p>
+            <h3>Description</h3>
+            <p>This program displays common string properties and methods, including length, case conversion, slicing, replacement, splitting, and searching. Output is written as text to avoid interpreting user input as HTML.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Read a string and a search word.</li>
+                <li>Apply string transformation and search methods.</li>
+                <li>Display each result in the output area.</li>
+            </ol>
+            <h3>Source Code</h3>
+            <pre><code id="stringCode">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;title&gt;b_html page&lt;/title&gt;
-&lt;/head&gt;
-&lt;body bgcolor="red"&gt;
-    &lt;p&gt;Am b.html page&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('frameBCode', this)">Copy Code</button>
-
-        <h3>3. frame_c.html</h3>
-        <pre id="frameCCode"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;title&gt;c_html page&lt;/title&gt;
-&lt;/head&gt;
-&lt;body bgcolor="green"&gt;
-    &lt;p&gt;Am c.html page&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('frameCCode', this)">Copy Code</button>
-
-        <h3>4. HorizontalFrames.html</h3>
-        <pre id="horizontalFramesCode"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;frameset cols="25%,*,25%"&gt;
-    &lt;frame src="frame_a.html" /&gt;
-    &lt;frame src="frame_b.html" /&gt;
-    &lt;frame src="frame_c.html" /&gt;
-&lt;/frameset&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('horizontalFramesCode', this)">Copy Code</button>
-
-        <h3>Sample Output</h3>
-        <div class="output">
-            <div class="frames-output">
-                <div class="frame-a"><p>Am a.html page</p></div>
-                <div class="frame-b"><p>Am b.html page</p></div>
-                <div class="frame-c"><p>Am c.html page</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROGRAM 2: SIMPLE TABLE -->
-    <section class="program" id="simple-table">
-        <h2>Program 2: Simple HTML Table</h2>
-        <p>Creating a table using table, tr, th, and td tags.</p>
-
-        <h3>Source Code</h3>
-        <pre id="simpleTableCode"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;title&gt;Simple Table&lt;/title&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;String Methods&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;h2&gt;Student Details&lt;/h2&gt;
-    &lt;table border="1" cellpadding="10"&gt;
-        &lt;tr&gt;
-            &lt;th&gt;Roll No&lt;/th&gt;
-            &lt;th&gt;Name&lt;/th&gt;
-            &lt;th&gt;Course&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;td&gt;101&lt;/td&gt;
-            &lt;td&gt;Ravi&lt;/td&gt;
-            &lt;td&gt;MCA&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;td&gt;102&lt;/td&gt;
-            &lt;td&gt;Kiran&lt;/td&gt;
-            &lt;td&gt;MCA&lt;/td&gt;
-        &lt;/tr&gt;
-    &lt;/table&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('simpleTableCode', this)">Copy Code</button>
-
-        <h3>Sample Output</h3>
-        <div class="output">
-            <h3>Student Details</h3>
-            <table class="simple-table">
-                <tr><th>Roll No</th><th>Name</th><th>Course</th></tr>
-                <tr><td>101</td><td>Ravi</td><td>MCA</td></tr>
-                <tr><td>102</td><td>Kiran</td><td>MCA</td></tr>
-            </table>
-        </div>
-    </section>
-
-    <!-- PROGRAM 3: COMPLEX TABLE -->
-    <section class="program" id="complex-table">
-        <h2>Program 3: Table Using Rowspan and Colspan</h2>
-        <p>Using rowspan and colspan to merge table cells.</p>
-
-        <h3>Source Code</h3>
-        <pre id="complexTableCode"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;title&gt;Complex Table&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h2&gt;Student Marks&lt;/h2&gt;
-    &lt;table border="1" cellpadding="10"&gt;
-        &lt;tr&gt;
-            &lt;th rowspan="2"&gt;Name&lt;/th&gt;
-            &lt;th colspan="2"&gt;Marks&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;th&gt;Computer&lt;/th&gt;
-            &lt;th&gt;Maths&lt;/th&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;td&gt;Ravi&lt;/td&gt;
-            &lt;td&gt;85&lt;/td&gt;
-            &lt;td&gt;90&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-            &lt;td&gt;Kiran&lt;/td&gt;
-            &lt;td&gt;88&lt;/td&gt;
-            &lt;td&gt;82&lt;/td&gt;
-        &lt;/tr&gt;
-    &lt;/table&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('complexTableCode', this)">Copy Code</button>
-
-        <h3>Sample Output</h3>
-        <div class="output">
-            <h3>Student Marks</h3>
-            <table class="complex-table">
-                <tr><th rowspan="2">Name</th><th colspan="2">Marks</th></tr>
-                <tr><th>Computer</th><th>Maths</th></tr>
-                <tr><td>Ravi</td><td>85</td><td>90</td></tr>
-                <tr><td>Kiran</td><td>88</td><td>82</td></tr>
-            </table>
-        </div>
-    </section>
-
-    
-    
-
-    <!-- PROGRAM 4: XHTML LINKING -->
-    <section class="program" id="xhtml-links">
-        <h2>Program 4: Internal and External Linking in XHTML</h2>
-        <p>Internal links navigate to sections on the same page. External links can open websites in a new tab.</p>
-
-        <h3>Source Code</h3>
-        <pre id="xhtmlLinksCode"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE html
-    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
-&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
-&lt;head&gt;
-    &lt;title&gt;XHTML Linking Example&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1 id="top"&gt;XHTML Linking Demonstration&lt;/h1&gt;
-
-    &lt;h2&gt;Internal Links&lt;/h2&gt;
-    &lt;p&gt;&lt;a href="#about"&gt;Go to About Section&lt;/a&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;a href="#contact"&gt;Go to Contact Section&lt;/a&gt;&lt;/p&gt;
-
-    &lt;h2&gt;External Links&lt;/h2&gt;
-    &lt;p&gt;&lt;a href="https://www.google.com" target="_blank"&gt;Open Google&lt;/a&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;a href="https://www.wikipedia.org" target="_blank"&gt;Open Wikipedia&lt;/a&gt;&lt;/p&gt;
-
-    &lt;h2 id="about"&gt;About Section&lt;/h2&gt;
-    &lt;p&gt;This is the About section.&lt;/p&gt;
-    &lt;p&gt;&lt;a href="#top"&gt;Back to Top&lt;/a&gt;&lt;/p&gt;
-
-    &lt;h2 id="contact"&gt;Contact Section&lt;/h2&gt;
-    &lt;p&gt;This is the Contact section.&lt;/p&gt;
-    &lt;p&gt;&lt;a href="#top"&gt;Back to Top&lt;/a&gt;&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('xhtmlLinksCode', this)">Copy Code</button>
-
-        <h3>Sample Output</h3>
-        <div class="output link-demo">
-            <h2 id="demo-top">XHTML Linking Demonstration</h2>
-            <h3>Internal Links</h3>
-            <p><a href="#demo-about">Go to About Section</a></p>
-            <p><a href="#demo-contact">Go to Contact Section</a></p>
-
-            <h3>External Links</h3>
-            <p><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Open Google in a New Tab</a></p>
-            <p><a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Open Wikipedia in a New Tab</a></p>
-
-            <h3 id="demo-about">About Section</h3>
-            <p>This is the About section.</p>
-            <p><a href="#demo-top">Back to Top</a></p>
-
-            <h3 id="demo-contact">Contact Section</h3>
-            <p>This is the Contact section.</p>
-            <p><a href="#demo-top">Back to Top</a></p>
-        </div>
-    </section>
-
-    <!-- PROGRAM 5: XHTML REGISTRATION FORM -->
-    <section class="program" id="xhtml-registration">
-        <h2>Program 5: Registration Form Using XHTML</h2>
-        <p>Demonstrates text fields, password, radio buttons, checkboxes, select, textarea, submit, and reset.</p>
-
-        <h3>Source Code</h3>
-        <pre id="xhtmlRegistrationCode"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE html
-    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
-&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
-&lt;head&gt;
-    &lt;title&gt;Student Registration Form&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Student Registration Form&lt;/h1&gt;
-
-    &lt;form action="#" method="post"&gt;
-        &lt;p&gt;
-            &lt;label for="xname"&gt;Full Name:&lt;/label&gt;
-            &lt;input type="text" id="xname" name="name" /&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;
-            &lt;label for="xemail"&gt;Email:&lt;/label&gt;
-            &lt;input type="text" id="xemail" name="email" /&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;
-            &lt;label for="xpassword"&gt;Password:&lt;/label&gt;
-            &lt;input type="password" id="xpassword" name="password" /&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;Gender:&lt;/p&gt;
-        &lt;p&gt;
-            &lt;input type="radio" id="xmale" name="gender" value="Male" /&gt;
-            &lt;label for="xmale"&gt;Male&lt;/label&gt;
-            &lt;input type="radio" id="xfemale" name="gender" value="Female" /&gt;
-            &lt;label for="xfemale"&gt;Female&lt;/label&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;Interests:&lt;/p&gt;
-        &lt;p&gt;
-            &lt;input type="checkbox" id="xcoding" name="interest" value="Coding" /&gt;
-            &lt;label for="xcoding"&gt;Coding&lt;/label&gt;
-            &lt;input type="checkbox" id="xsports" name="interest" value="Sports" /&gt;
-            &lt;label for="xsports"&gt;Sports&lt;/label&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;
-            &lt;label for="xcourse"&gt;Course:&lt;/label&gt;
-            &lt;select id="xcourse" name="course"&gt;
-                &lt;option value="MCA"&gt;MCA&lt;/option&gt;
-                &lt;option value="MBA"&gt;MBA&lt;/option&gt;
-                &lt;option value="MSc"&gt;M.Sc&lt;/option&gt;
-            &lt;/select&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;
-            &lt;label for="xaddress"&gt;Address:&lt;/label&gt;
-            &lt;textarea id="xaddress" name="address" rows="4" cols="30"&gt;&lt;/textarea&gt;
-        &lt;/p&gt;
-
-        &lt;p&gt;
-            &lt;input type="submit" value="Register" /&gt;
-            &lt;input type="reset" value="Clear" /&gt;
-        &lt;/p&gt;
-    &lt;/form&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <button onclick="copyCode('xhtmlRegistrationCode', this)">Copy Code</button>
-
-        <h3>Sample Output</h3>
-        <div class="output">
-            <form class="form-demo" onsubmit="event.preventDefault(); alert('Demonstration only. No data was saved.');">
-                <label for="x-demo-name">Full Name:</label>
-                <input type="text" id="x-demo-name" required="required" />
-
-                <label for="x-demo-email">Email:</label>
-                <input type="email" id="x-demo-email" required="required" />
-
-                <label for="x-demo-password">Password:</label>
-                <input type="password" id="x-demo-password" required="required" />
-
-                <p>Gender:</p>
-                <input type="radio" id="x-demo-male" name="x-demo-gender" value="Male" />
-                <label for="x-demo-male">Male</label>
-                <input type="radio" id="x-demo-female" name="x-demo-gender" value="Female" />
-                <label for="x-demo-female">Female</label>
-
-                <p>Interests:</p>
-                <input type="checkbox" id="x-demo-coding" name="x-demo-interest" value="Coding" />
-                <label for="x-demo-coding">Coding</label>
-                <input type="checkbox" id="x-demo-sports" name="x-demo-interest" value="Sports" />
-                <label for="x-demo-sports">Sports</label>
-
-                <label for="x-demo-course">Course:</label>
-                <select id="x-demo-course">
-                    <option>MCA</option>
-                    <option>MBA</option>
-                    <option>M.Sc</option>
-                </select>
-
-                <label for="x-demo-address">Address:</label>
-                <textarea id="x-demo-address" rows="4"></textarea>
-
-                <br /><br />
-                <button type="submit">Register</button>
-                <button type="reset">Clear</button>
-            </form>
-        </div>
-    </section>
-
-</main>
-
-<footer>
-    <p>Computer Science Lab | Web Technologies</p>
-</footer>
-
-<script>
-    async function copyCode(id, button) {
-        const codeElement = document.querySelector("#" + id + " code");
-        const code = codeElement.innerText;
-        const originalText = button.innerText;
-
-        try {
-            await navigator.clipboard.writeText(code);
-        } catch (error) {
-            const textarea = document.createElement("textarea");
-            textarea.value = code;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand("copy");
-            textarea.remove();
-        }
-
-        button.innerText = "Copied!";
-
-        setTimeout(() => {
-            button.innerText = originalText;
-        }, 1500);
+  &lt;h2&gt;String Processing and Searching&lt;/h2&gt;
+  &lt;label for="mainStr"&gt;Enter a string:&lt;/label&gt;
+  &lt;input id="mainStr" value="Welcome to Web Technologies Lab"&gt;
+  &lt;label for="searchStr"&gt;Word to search:&lt;/label&gt;
+  &lt;input id="searchStr" value="Web"&gt;
+  &lt;button type="button" onclick="processStrings()"&gt;Run Methods&lt;/button&gt;
+  &lt;pre id="result"&gt;&lt;/pre&gt;
+  &lt;script&gt;
+    function processStrings() {
+      const text = document.getElementById("mainStr").value;
+      const key = document.getElementById("searchStr").value;
+      const searchPattern = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const lines = [
+        "Original: " + text,
+        "Length: " + text.length,
+        "Uppercase: " + text.toUpperCase(),
+        "Lowercase: " + text.toLowerCase(),
+        "charAt(0): " + text.charAt(0),
+        "slice(0, 7): " + text.slice(0, 7),
+        "substring(11, 14): " + text.substring(11, 14),
+        "replace Lab: " + text.replace("Lab", "Course"),
+        "split: " + text.split(" ").join(" | "),
+        "indexOf: " + text.indexOf(key),
+        "lastIndexOf: " + text.lastIndexOf(key),
+        "includes: " + text.includes(key),
+        "startsWith Welcome: " + text.startsWith("Welcome"),
+        "endsWith Lab: " + text.endsWith("Lab"),
+        "search: " + text.search(searchPattern)
+      ];
+      document.getElementById("result").textContent = lines.join("\n");
     }
-</script>
+    processStrings();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <button type="button" onclick="copyCode('stringCode', this)">Copy Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <h3>Test Data</h3>
+            <div class="sample">String: Welcome to Web Technologies Lab
+Search word: Web</div>
+            <h3>Sample Output</h3>
+            <div class="sample">            Original: Welcome to Web Technologies Lab
+            Length: 31
+Uppercase: WELCOME TO WEB TECHNOLOGIES LAB
+Lowercase: welcome to web technologies lab
+indexOf: 11
+includes: true
+startsWith Welcome: true
+endsWith Lab: true</div>
+        </section>
 
+        <section class="program" id="program-8">
+            <h2>Program 8: Online Quiz Using XHTML Forms and JavaScript</h2>
+            <h3>Program Statement</h3>
+            <p>Create a multiple-choice online quiz and calculate the user's score with JavaScript.</p>
+            <h3>Description</h3>
+            <p>The quiz contains three questions with radio-button answers. When submitted, JavaScript checks the selected values and displays the score without reloading the page.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Display multiple-choice questions using radio inputs.</li>
+                <li>On submission, compare selected answers with the answer key.</li>
+                <li>Display the total score.</li>
+            </ol>
+            <h3>Source Code</h3>
+            <pre><code id="quizCode">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+  &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /&gt;
+  &lt;title&gt;Online Quiz&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Web Technologies Quiz&lt;/h2&gt;
+  &lt;form id="quizForm"&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;1. What does HTML stand for?&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="radio" name="q1" value="a" /&gt; High Text Machine Language&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q1" value="b" /&gt; HyperText Markup Language&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q1" value="c" /&gt; Hyperlink Text Markup Language&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;2. Which CSS property changes text color?&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="radio" name="q2" value="a" /&gt; color&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q2" value="b" /&gt; text-style&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q2" value="c" /&gt; font-color&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;3. Which keyword declares a variable in JavaScript?&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="radio" name="q3" value="a" /&gt; int&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q3" value="b" /&gt; string&lt;/label&gt;&lt;br /&gt;
+      &lt;label&gt;&lt;input type="radio" name="q3" value="c" /&gt; let&lt;/label&gt;
+    &lt;/fieldset&gt;
+      &lt;button type="submit"&gt;Submit Quiz&lt;/button&gt;
+      &lt;button type="reset"&gt;Reset&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id="scoreBox"&gt;&lt;/p&gt;
+  &lt;script type="text/javascript"&gt;
+    document.getElementById("quizForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const answers = { q1: "b", q2: "a", q3: "c" };
+      const formData = new FormData(event.currentTarget);
+      let score = 0;
+      for (const [question, answer] of Object.entries(answers)) {
+        if (formData.get(question) === answer) score++;
+      }
+      document.getElementById("scoreBox").textContent =
+        "Your Score: " + score + " / " + Object.keys(answers).length;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <button type="button" onclick="copyCode('quizCode', this)">Copy Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <h3>Test Data</h3>
+            <div class="sample">Question 1: b
+Question 2: a
+Question 3: c</div>
+            <h3>Sample Output</h3>
+            <div class="sample">Your Score: 3 / 3</div>
+        </section>
+
+        <section class="program" id="program-10">
+            <h2>Program 10: Case Study on AJAX Objects and Libraries</h2>
+            <h3>Program Statement</h3>
+            <p>Explain the XMLHttpRequest object and demonstrate asynchronous data loading using AJAX.</p>
+            <h3>Description</h3>
+            <p>AJAX updates part of a page by exchanging data in the background. XMLHttpRequest provides methods and properties for making and monitoring requests. This self-contained example requests sample JSON from a data URL and reports request failures.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Create an XMLHttpRequest object and configure its completion handler.</li>
+                <li>Open an asynchronous GET request to a JSON data URL.</li>
+                <li>When the request completes successfully, parse and display the response.</li>
+            </ol>
+            <h3>Source Code</h3>
+            <pre><code id="ajaxCode">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;AJAX XMLHttpRequest Demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;AJAX Example&lt;/h2&gt;
+  &lt;button type="button" onclick="loadData()"&gt;Load Sample Data&lt;/button&gt;
+  &lt;pre id="ajaxOutput" role="status"&gt;Click the button to load data.&lt;/pre&gt;
+  &lt;script&gt;
+    function loadData() {
+      const output = document.getElementById("ajaxOutput");
+      const sample = {
+        course: "Web Technologies Lab",
+        topic: "AJAX XMLHttpRequest",
+        status: "Loaded asynchronously"
+      };
+      const url = "data:application/json," +
+        encodeURIComponent(JSON.stringify(sample));
+      const xhr = new XMLHttpRequest();
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== XMLHttpRequest.DONE) return;
+        if ((xhr.status === 0 || (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300))
+            &amp;&amp; xhr.responseText) {
+          const data = JSON.parse(xhr.responseText);
+          output.textContent = "Course: " + data.course +
+            "\nTopic: " + data.topic + "\nStatus: " + data.status;
+        } else {
+          output.textContent = "Request failed with status " + xhr.status;
+        }
+      };
+      xhr.onerror = function () {
+        output.textContent = "The request could not be completed.";
+      };
+      xhr.open("GET", url, true);
+      xhr.send();
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <button type="button" onclick="copyCode('ajaxCode', this)">Copy Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <h3>Test Data</h3>
+            <div class="sample">GET data URL containing JSON:
+{"course":"Web Technologies Lab","topic":"AJAX XMLHttpRequest","status":"Loaded asynchronously"}</div>
+            <h3>Sample Output</h3>
+            <div class="sample">Course: Web Technologies Lab
+Topic: AJAX XMLHttpRequest
+Status: Loaded asynchronously</div>
+        </section>
+
+        <section class="program" id="program-11">
+            <h2>Program 11: PHP Functions</h2>
+            <h3>Program Statement</h3>
+            <p>Develop a PHP webpage that demonstrates user-defined functions, parameters, return values, and a default parameter.</p>
+            <h3>Description</h3>
+            <p>The page accepts a name and two numbers. PHP functions produce a greeting, calculate the sum, and calculate the square of the first number. User-provided text is HTML-escaped before display.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Define a greeting function with a default name, an addition function, and a square function.</li>
+                <li>Read submitted form values and convert numeric values to integers.</li>
+                <li>Call the functions and display their results.</li>
+            </ol>
+            <h3>Source Code (save as <code>functions.php</code>)</h3>
+            <pre><code id="phpCode">&lt;?php
+function greetUser(string $name = "Student"): string {
+    return "Hello, " . htmlspecialchars($name, ENT_QUOTES, "UTF-8")
+        . "! Welcome to PHP.";
+}
+
+function addNumbers(int $a, int $b): int {
+    return $a + $b;
+}
+
+function square(int $number): int {
+    return $number * $number;
+}
+
+$result = null;
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST["uname"] ?? "");
+    $number1 = filter_input(INPUT_POST, "n1", FILTER_VALIDATE_INT);
+    $number2 = filter_input(INPUT_POST, "n2", FILTER_VALIDATE_INT);
+    if ($name !== "" &amp;&amp; $number1 !== false &amp;&amp; $number1 !== null
+        &amp;&amp; $number2 !== false &amp;&amp; $number2 !== null) {
+        $result = [
+            "greeting" =&gt; greetUser($name),
+            "sum" =&gt; addNumbers($number1, $number2),
+            "square" =&gt; square($number1)
+        ];
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;PHP Functions Demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;PHP Functions Example&lt;/h2&gt;
+  &lt;form method="post"&gt;
+    &lt;label&gt;Name: &lt;input name="uname" required&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;Number 1: &lt;input type="number" name="n1" required&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;Number 2: &lt;input type="number" name="n2" required&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Run PHP Functions&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;?php if ($result !== null): ?&gt;
+    &lt;p&gt;&lt;strong&gt;Greeting:&lt;/strong&gt; &lt;?= $result["greeting"] ?&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Sum:&lt;/strong&gt; &lt;?= $result["sum"] ?&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Square of number 1:&lt;/strong&gt; &lt;?= $result["square"] ?&gt;&lt;/p&gt;
+  &lt;?php endif; ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <button type="button" onclick="copyCode('phpCode', this)">Copy Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <p class="note">Run this program through a PHP server such as XAMPP; opening the file directly in a browser will not execute PHP.</p>
+            <h3>Test Data</h3>
+            <div class="sample">Name: Ravi
+Number 1: 5
+Number 2: 7</div>
+            <h3>Sample Output</h3>
+            <div class="sample">Greeting: Hello, Ravi! Welcome to PHP.
+Sum: 12
+Square of number 1: 25</div>
+        </section>
+
+        <section class="program" id="program-13">
+            <h2>Program 13: Display Username and Password Using a Java Servlet</h2>
+            <h3>Program Statement</h3>
+            <p>Create an HTML login form and a Java Servlet that reads the submitted username and password fields.</p>
+            <h3>Description</h3>
+            <p>The form submits data to a servlet using POST. The servlet displays the username and confirms that a password was received, but never echoes the password itself. Passwords should not be exposed in a response page or logs.</p>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Create a form with username and password fields that submits to the servlet.</li>
+                <li>Read the submitted parameters in the servlet's <code>doPost</code> method.</li>
+                <li>HTML-escape the username and display a confirmation without revealing the password.</li>
+            </ol>
+            <h3>Source Code: <code>login.html</code></h3>
+            <pre><code id="servletFormCode">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Servlet Login Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Login Form&lt;/h2&gt;
+  &lt;form action="DisplayServlet" method="post"&gt;
+    &lt;label for="username"&gt;Username:&lt;/label&gt;
+    &lt;input id="username" name="username" required&gt;
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input id="password" type="password" name="password" required&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <button type="button" onclick="copyCode('servletFormCode', this)">Copy Form Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <h3>Source Code: <code>DisplayServlet.java</code> (Jakarta Servlet)</h3>
+            <pre><code id="servletCode">import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/DisplayServlet")
+public class DisplayServlet extends HttpServlet {
+    private static String escapeHtml(String value) {
+        return value.replace("&amp;", "&amp;amp;")
+                    .replace("&lt;", "&amp;lt;")
+                    .replace("&gt;", "&amp;gt;")
+                    .replace("\"", "&amp;quot;")
+                    .replace("'", "&amp;#39;");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        if (username == null) username = "";
+
+        try (PrintWriter out = response.getWriter()) {
+            out.println("&lt;!DOCTYPE html&gt;");
+            out.println("&lt;html lang=\"en\"&gt;&lt;head&gt;&lt;meta charset=\"UTF-8\"&gt;");
+            out.println("&lt;title&gt;Servlet Output&lt;/title&gt;&lt;/head&gt;&lt;body&gt;");
+            out.println("&lt;h2&gt;User Details Received&lt;/h2&gt;");
+            out.println("&lt;p&gt;&lt;strong&gt;Username:&lt;/strong&gt; "
+                    + escapeHtml(username) + "&lt;/p&gt;");
+            out.println("&lt;p&gt;&lt;strong&gt;Password:&lt;/strong&gt; "
+                    + (password == null || password.isEmpty() ? "Not provided" : "Received (hidden)")
+                    + "&lt;/p&gt;");
+            out.println("&lt;/body&gt;&lt;/html&gt;");
+        }
+    }
+}</code></pre>
+            <button type="button" onclick="copyCode('servletCode', this)">Copy Servlet Code</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+            <p class="note">This example uses Jakarta Servlet for Tomcat 10+. For Tomcat 9, replace <code>jakarta.servlet</code> imports with <code>javax.servlet</code>. Configure the servlet API in your server; it is not part of the standard JDK.</p>
+            <h3>Test Data</h3>
+            <div class="sample">Username: ravi
+Password: demo123</div>
+            <h3>Sample Output</h3>
+            <div class="sample">User Details Received
+Username: ravi
+Password: Received (hidden)</div>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="../index.html">Back to Computer Science Labs</a></p>
+    </footer>
+
+    <script>
+        async function copyCode(id, button) {
+            const code = document.getElementById(id).textContent;
+            const status = button.nextElementSibling;
+            try {
+                await navigator.clipboard.writeText(code);
+                status.textContent = "Code copied.";
+            } catch (error) {
+                const textarea = document.createElement("textarea");
+                textarea.value = code;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand("copy");
+                textarea.remove();
+                status.textContent = copied
+                    ? "Code copied."
+                    : "Copy was blocked. Select the source code and copy it manually.";
+            }
+
+            const originalText = button.textContent;
+            button.textContent = "Copied!";
+            window.setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+        }
+    </script>
 </body>
 </html>
-```
