@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Additional Computer Graphics Programs</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #10002b, #3c096c, #4361ee, #00b4d8);
+            background-attachment: fixed;
+            line-height: 1.7;
+        }
+
+        header {
+            padding: 46px 20px;
+            text-align: center;
+            background: linear-gradient(120deg, #7209b7, #f72585, #4361ee);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+            font-size: clamp(27px, 5vw, 42px);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            background: rgba(16, 0, 43, 0.95);
+        }
+
+        nav a {
+            padding: 9px 13px;
+            border-radius: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: linear-gradient(90deg, #f72585, #7209b7);
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 28px 18px;
+        }
+
+        .program {
+            margin-bottom: 26px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            margin-bottom: 12px;
+            color: #ffd166;
+        }
+
+        h3 {
+            margin: 19px 0 8px;
+            color: #65eaff;
+        }
+
+        p, li {
+            line-height: 1.75;
+        }
+
+        ol {
+            padding-left: 24px;
+        }
+
+        pre, .sample {
+            margin: 10px 0;
+            padding: 16px;
+            overflow-x: auto;
+            border: 1px solid #ffffff33;
+            border-radius: 10px;
+            background: #10002b;
+            color: #d6e4ff;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        pre code {
+            white-space: pre;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        button {
+            margin: 5px 0 12px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ffd166, #fca311);
+            color: #10002b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #00f5d4, #80ffdb);
+        }
+
+        .note {
+            margin-top: 12px;
+            color: #ffe29a;
+        }
+
+        footer {
+            padding: 24px 15px;
+            text-align: center;
+            background: rgba(16, 0, 43, 0.9);
+        }
+
+        footer a {
+            color: #ffd166;
+        }
+
+        @media (max-width: 600px) {
+            nav { gap: 3px; }
+            nav a { padding: 8px 10px; font-size: 13px; }
+            main { padding: 18px 12px; }
+            .program { padding: 20px 16px; }
+            pre { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <h1>Computer Graphics Lab Programs</h1>
+        <p>2D Transformations • Analog Clock • Cubic Bezier Curve</p>
+        <p>Program statements, algorithms, C source code, test data, and output</p>
+    </header>
+
+    <nav aria-label="Computer Graphics programs">
+        <a href="../index.html">🏠 Home</a>
+        <a href="dda.html">DDA</a>
+        <a href="bresenham.html">Bresenham</a>
+        <a href="midpoint-circle.html">Midpoint Circle</a>
+        <a href="#transformations">2D Transformations</a>
+        <a href="#clock">Clock</a>
+        <a href="#bezier">Bezier Curve</a>
+    </nav>
+
+    <main>
+        <section class="program" id="transformations">
+            <h2>Program 4: Basic 2D Transformations</h2>
+            <h3>Problem Statement</h3>
+            <p>Write a C program to implement translation, scaling, and rotation on a 2D triangle using computer graphics.</p>
+            <h3>Description</h3>
+            <p>Translation moves each point by (Tx, Ty). Scaling multiplies its coordinates by (Sx, Sy). Rotation applies the angle theta about the origin. This example applies each transformation in sequence, so each stage starts from the coordinates produced by the previous stage. Coordinates are kept as floating-point values during the calculations. The screen origin is placed at (160, 440), and screen Y is inverted so positive mathematical Y points upward.</p>
+            <div class="sample">Translation: x' = x + Tx, y' = y + Ty
+Scaling:     x' = x * Sx, y' = y * Sy
+Rotation:    x' = x cos(theta) - y sin(theta)
+             y' = x sin(theta) + y cos(theta)</div>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Initialize the graphics mode and define the triangle in 2D coordinates.</li>
+                <li>Draw the original triangle in white.</li>
+                <li>Add Tx and Ty to each vertex and draw the translated triangle in yellow.</li>
+                <li>Multiply each translated vertex by Sx and Sy and draw the scaled triangle in green.</li>
+                <li>Rotate each scaled vertex about the origin by the angle and draw it in red.</li>
+                <li>Wait for a key press and close graphics mode.</li>
+            </ol>
+            <h3>Source Code (C with graphics.h)</h3>
+            <pre><code id="transformationsCode">#include &lt;conio.h&gt;
+#include &lt;graphics.h&gt;
+#include &lt;math.h&gt;
+
+#define PI 3.14159265358979323846
+#define ORIGIN_X 160
+#define ORIGIN_Y 440
+
+void drawTriangle(const double x[], const double y[], int color) {
+    int i, next, x1, y1, x2, y2;
+    setcolor(color);
+    for (i = 0; i &lt; 3; i++) {
+        next = (i + 1) % 3;
+        x1 = ORIGIN_X + (int)(x[i] + 0.5);
+        y1 = ORIGIN_Y - (int)(y[i] + 0.5);
+        x2 = ORIGIN_X + (int)(x[next] + 0.5);
+        y2 = ORIGIN_Y - (int)(y[next] + 0.5);
+        line(x1, y1, x2, y2);
+    }
+}
+
+int main(void) {
+    int gd = DETECT, gm;
+    double x[3] = {0, 50, 0};
+    double y[3] = {0, 0, 50};
+    const double tx = 100, ty = 50;
+    const double sx = 1.5, sy = 1.5;
+    const double angle = 45;
+    const double radians = angle * PI / 180.0;
+    int i;
+
+    initgraph(&amp;gd, &amp;gm, "C:\\TURBOC3\\BGI");
+    setbkcolor(BLACK);
+    cleardevice();
+
+    drawTriangle(x, y, WHITE);
+    outtextxy(20, 20, "White: Original");
+
+    for (i = 0; i &lt; 3; i++) {
+        x[i] += tx;
+        y[i] += ty;
+    }
+    drawTriangle(x, y, YELLOW);
+    outtextxy(20, 40, "Yellow: Translated");
+
+    for (i = 0; i &lt; 3; i++) {
+        x[i] *= sx;
+        y[i] *= sy;
+    }
+    drawTriangle(x, y, GREEN);
+    outtextxy(20, 60, "Green: Scaled");
+
+    for (i = 0; i &lt; 3; i++) {
+        double oldX = x[i];
+        double oldY = y[i];
+        x[i] = oldX * cos(radians) - oldY * sin(radians);
+        y[i] = oldX * sin(radians) + oldY * cos(radians);
+    }
+    drawTriangle(x, y, RED);
+    outtextxy(20, 80, "Red: Rotated");
+
+    getch();
+    closegraph();
+    return 0;
+}</code></pre>
+            <button type="button" onclick="copyCode('transformationsCode', this)">Copy C Code</button>
+            <h3>Test Data</h3>
+            <div class="sample">Initial vertices: (0, 0), (50, 0), (0, 50)
+Translation: Tx = 100, Ty = 50
+Scaling: Sx = 1.5, Sy = 1.5
+Rotation angle: 45 degrees</div>
+            <h3>Expected Output</h3>
+            <div class="sample">A graphics window shows the triangle stages using a shared coordinate origin:
+White: original triangle
+Yellow: translated triangle
+Green: scaled triangle
+Red: rotated triangle
+
+After translation, scaling, and rotation, the vertices are approximately:
+(53.03, 159.10), (106.07, 212.13), (0.00, 212.13)</div>
+            <h3>Conclusion</h3>
+            <p>Translation, scaling, and rotation were applied sequentially to a 2D triangle and displayed in different colors.</p>
+        </section>
+
+        <section class="program" id="clock">
+            <h2>Program 5: Analog Clock Using Computer Graphics</h2>
+            <h3>Problem Statement</h3>
+            <p>Write a C program to draw an analog clock showing the current hour, minute, and second using computer graphics.</p>
+            <h3>Description</h3>
+            <p>The clock face consists of a circle and labels from 1 to 12. The program reads the computer's local system time every second and calculates the position of each hand. The hour and minute hand angles include the elapsed minutes and seconds, respectively. Press any key to exit.</p>
+            <div class="sample">Hour angle:   (hour mod 12 + minute / 60) * 30 degrees
+Minute angle: (minute + second / 60) * 6 degrees
+Second angle: second * 6 degrees</div>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Initialize graphics and set the clock center and radius.</li>
+                <li>Draw the clock circle and place the numbers 1 through 12 around it.</li>
+                <li>Read the local system time.</li>
+                <li>Calculate the hand angles and endpoints using sine and cosine.</li>
+                <li>Draw hour, minute, and second hands in different colors.</li>
+                <li>Wait one second, refresh the clock, and repeat until a key is pressed.</li>
+            </ol>
+            <h3>Source Code (Turbo C graphics.h)</h3>
+            <pre><code id="clockCode">#include &lt;conio.h&gt;
+#include &lt;graphics.h&gt;
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;time.h&gt;
+#include &lt;dos.h&gt;
+
+#define PI 3.14159265358979323846
+
+int main(void) {
+    int gd = DETECT, gm;
+    const int cx = 320, cy = 240, radius = 150;
+    struct time current;
+    int number;
+
+    initgraph(&amp;gd, &amp;gm, "C:\\TURBOC3\\BGI");
+
+    while (!kbhit()) {
+        int hour, minute, second;
+        double hourAngle, minuteAngle, secondAngle;
+        cleardevice();
+
+        setcolor(WHITE);
+        circle(cx, cy, radius);
+        for (number = 1; number &lt;= 12; number++) {
+            double angle = number * 30.0 * PI / 180.0;
+            int nx = cx + (int)(120 * sin(angle));
+            int ny = cy - (int)(120 * cos(angle));
+            char label[3];
+            sprintf(label, "%d", number);
+            outtextxy(nx - 5, ny - 5, label);
+        }
+
+        gettime(&amp;current);
+        hour = current.ti_hour % 12;
+        minute = current.ti_min;
+        second = current.ti_sec;
+        hourAngle = (hour + minute / 60.0) * 30.0 * PI / 180.0;
+        minuteAngle = (minute + second / 60.0) * 6.0 * PI / 180.0;
+        secondAngle = second * 6.0 * PI / 180.0;
+
+        setcolor(YELLOW);
+        line(cx, cy, cx + (int)(70 * sin(hourAngle)),
+             cy - (int)(70 * cos(hourAngle)));
+        setcolor(GREEN);
+        line(cx, cy, cx + (int)(100 * sin(minuteAngle)),
+             cy - (int)(100 * cos(minuteAngle)));
+        setcolor(RED);
+        line(cx, cy, cx + (int)(120 * sin(secondAngle)),
+             cy - (int)(120 * cos(secondAngle)));
+
+        setcolor(WHITE);
+        circle(cx, cy, 5);
+        delay(1000);
+    }
+
+    closegraph();
+    return 0;
+}</code></pre>
+            <button type="button" onclick="copyCode('clockCode', this)">Copy C Code</button>
+            <h3>Test Data</h3>
+            <div class="sample">The program reads local computer time.
+Example time: 10:10:30
+Clock center: (320, 240)
+Clock radius: 150</div>
+            <h3>Expected Output</h3>
+            <div class="sample">A clock face labeled 1 through 12 appears in a graphics window.
+At 10:10:30:
+Yellow hour hand angle: 305 degrees
+Green minute hand angle: 63 degrees
+Red second hand angle: 180 degrees
+The hands update once per second. Press any key to stop.</div>
+            <h3>Conclusion</h3>
+            <p>An analog clock was drawn using a circle, numeric labels, and three hands positioned from the computer's local time.</p>
+        </section>
+
+        <section class="program" id="bezier">
+            <h2>Program 6: Cubic Bezier Curve</h2>
+            <h3>Problem Statement</h3>
+            <p>Write a C program to draw a cubic Bezier curve using four control points.</p>
+            <h3>Description</h3>
+            <p>A cubic Bezier curve is defined by a start point P0, two control points P1 and P2, and an end point P3. As the parameter t moves from 0 to 1, the program evaluates the curve equation and connects successive points with line segments.</p>
+            <div class="sample">B(t) = (1-t)^3 P0
+     + 3(1-t)^2 t P1
+     + 3(1-t)t^2 P2
+     + t^3 P3, for 0 &lt;= t &lt;= 1</div>
+            <h3>Algorithm</h3>
+            <ol>
+                <li>Initialize graphics and define four control points.</li>
+                <li>Draw the control points and connect them to show the control polygon.</li>
+                <li>Set the previous curve point to P0.</li>
+                <li>For t from 0 to 1, calculate x and y from the cubic Bezier equation.</li>
+                <li>Connect each calculated point to the previous point.</li>
+                <li>Wait for a key press and close graphics mode.</li>
+            </ol>
+            <h3>Source Code (C with graphics.h)</h3>
+            <pre><code id="bezierCode">#include &lt;conio.h&gt;
+#include &lt;graphics.h&gt;
+
+int main(void) {
+    int gd = DETECT, gm;
+    const double x[4] = {100, 150, 350, 400};
+    const double y[4] = {300, 100, 100, 300};
+    int previousX = (int)x[0];
+    int previousY = (int)y[0];
+    int i, step;
+
+    initgraph(&amp;gd, &amp;gm, "C:\\TURBOC3\\BGI");
+
+    setcolor(WHITE);
+    for (i = 0; i &lt; 4; i++) {
+        circle((int)x[i], (int)y[i], 4);
+    }
+
+    setcolor(YELLOW);
+    for (i = 0; i &lt; 3; i++) {
+        line((int)x[i], (int)y[i], (int)x[i + 1], (int)y[i + 1]);
+    }
+
+    setcolor(RED);
+    for (step = 1; step &lt;= 1000; step++) {
+        double t = step / 1000.0;
+        double oneMinusT = 1.0 - t;
+        double b0 = oneMinusT * oneMinusT * oneMinusT;
+        double b1 = 3.0 * oneMinusT * oneMinusT * t;
+        double b2 = 3.0 * oneMinusT * t * t;
+        double b3 = t * t * t;
+        int currentX = (int)(b0 * x[0] + b1 * x[1]
+                           + b2 * x[2] + b3 * x[3] + 0.5);
+        int currentY = (int)(b0 * y[0] + b1 * y[1]
+                           + b2 * y[2] + b3 * y[3] + 0.5);
+
+        line(previousX, previousY, currentX, currentY);
+        previousX = currentX;
+        previousY = currentY;
+    }
+
+    outtextxy(150, 350, "Cubic Bezier Curve");
+    getch();
+    closegraph();
+    return 0;
+}</code></pre>
+            <button type="button" onclick="copyCode('bezierCode', this)">Copy C Code</button>
+            <h3>Test Data</h3>
+            <div class="sample">P0 = (100, 300)
+P1 = (150, 100)
+P2 = (350, 100)
+P3 = (400, 300)
+t ranges from 0 to 1 in increments of 0.001</div>
+            <h3>Expected Output</h3>
+            <div class="sample">A graphics window shows:
+White: four control points
+Yellow: control polygon
+Red: smooth cubic Bezier curve from P0 to P3
+
+At t = 0.5, the curve passes through (250, 150).</div>
+            <h3>Conclusion</h3>
+            <p>A cubic Bezier curve was generated by evaluating its parametric equation for four control points and drawing line segments between consecutive points.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="note">These examples use Turbo C-style <code>graphics.h</code>, <code>conio.h</code>, and DOS timing functions. WinBGIm or another compatible library may require a different BGI path and function support.</p>
+        <p><a href="../index.html">Back to Computer Science Labs</a></p>
+    </footer>
+
+    <script>
+        async function copyCode(id, button) {
+            const code = document.getElementById(id).textContent;
+            const originalText = button.textContent;
+            try {
+                await navigator.clipboard.writeText(code);
+                button.textContent = "Copied!";
+            } catch (error) {
+                const textarea = document.createElement("textarea");
+                textarea.value = code;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand("copy");
+                textarea.remove();
+                button.textContent = copied ? "Copied!" : "Select and copy the code";
+            }
+            window.setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
